@@ -14,7 +14,7 @@ class Evidence:
     kind: EvidenceKind; source: str; value: Any; method: str; confidence: float=1.0; note: str|None=None
 @dataclass
 class ToolRecord:
-    name: str; detected: bool; version: str|None=None; path: str|None=None; evidence: list[Evidence]=field(default_factory=list); probe_method: str="command"; confidence: float=1.0; notes: list[str]=field(default_factory=list)
+    name: str; detected: bool; version: str|None=None; path: str|None=None; evidence: list[Evidence]=field(default_factory=list); probe_method: str="command"; confidence: float=1.0; notes: list[str]=field(default_factory=list); execution_health: str="NOT_TESTED"
 @dataclass
 class Capability:
     name: str; status: Status; reason: str; dependencies: list[str]=field(default_factory=list); evidence: list[Evidence]=field(default_factory=list)

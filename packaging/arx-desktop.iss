@@ -1,21 +1,21 @@
 ; ARX Desktop x64 installer. Build through scripts/build-installer.ps1.
 
 #ifndef MyAppVersion
-  #define MyAppVersion "4.0.1b1"
+  #define MyAppVersion "5.0.0b1"
 #endif
 #ifndef MyAppFileVersion
-  #define MyAppFileVersion "4.0.1.1"
+  #define MyAppFileVersion "5.0.0.1"
 #endif
 #ifndef MyArtifactVersion
-  #define MyArtifactVersion "4.0.1-beta.1"
+  #define MyArtifactVersion "5.0.0-beta.1"
 #endif
 
 #define MyAppName "ARX"
 #ifndef MyAppProductName
-  #define MyAppProductName "ARX 4"
+  #define MyAppProductName "ARX 5"
 #endif
 #ifndef MyAppDisplayName
-  #define MyAppDisplayName "ARX 4.0.1 Beta 1"
+  #define MyAppDisplayName "ARX 5.0.0 Beta 1"
 #endif
 #define MyAppPublisher "chatgptopenaiagi"
 #define MyAppURL "https://github.com/chatgptopenaiagi/ARX"
@@ -47,6 +47,7 @@ OutputDir=..\release
 OutputBaseFilename=ARX-{#MyArtifactVersion}-Setup-Windows-x64
 Compression=lzma2/max
 SolidCompression=yes
+SetupIconFile=..\src\arx\knowledge\arx.ico
 WizardStyle=modern
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppDisplayName} (Windows x64)

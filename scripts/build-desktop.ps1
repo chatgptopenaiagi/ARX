@@ -1,6 +1,6 @@
 param(
     [string]$PythonExecutable = 'python',
-    [string]$Version = '4.0.1b1',
+    [string]$Version = '5.0.0b1',
     [string]$ReleaseRoot = ''
 )
 
@@ -42,7 +42,10 @@ $VersionInfoText = $VersionInfoText -replace "StringStruct\('ProductVersion', '[
 
 & $PythonPath -m PyInstaller --noconfirm --clean --windowed --onedir --name ARX `
     --contents-directory _internal --version-file $VersionInfo `
-    --collect-data arx.knowledge `
+    --icon (Join-Path $ProjectRoot 'src/arx/knowledge/arx.ico') `
+    --add-data "$(Join-Path $ProjectRoot 'src/arx/knowledge/*.json');arx/knowledge" `
+    --add-data "$(Join-Path $ProjectRoot 'src/arx/knowledge/arx.ico');arx/knowledge" `
+    --add-data "$(Join-Path $ProjectRoot 'src/arx/knowledge/arx.png');arx/knowledge" `
     --paths (Join-Path $ProjectRoot 'src') --distpath $ReleaseRoot --workpath $Work `
     --specpath $Work $Entry
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed with exit code $LASTEXITCODE." }
@@ -58,4 +61,6 @@ if (-not (Test-Path -LiteralPath (Join-Path $Output '_internal') -PathType Conta
     throw 'PyInstaller did not produce the required _internal runtime directory.'
 }
 
+Copy-Item -LiteralPath (Join-Path $ProjectRoot 'docs/arx5-engineering.md') -Destination (Join-Path $Output 'Engineering-Guide.md')
+Copy-Item -LiteralPath (Join-Path $ProjectRoot 'schemas/engineering-report-5.0.schema.json') -Destination $Output
 Write-Host "ARX Desktop release created at $Output"

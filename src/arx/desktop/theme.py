@@ -26,3 +26,12 @@ def apply_theme(root):
     style.configure("Treeview.Heading",background=COLORS["panel_alt"],foreground=COLORS["text"],font=("Segoe UI Semibold",10))
     style.map("Treeview",background=[("selected",COLORS["selected"])],foreground=[("selected",COLORS["text"])])
     style.configure("Horizontal.TProgressbar",background=COLORS["accent"],troughcolor=COLORS["panel"])
+
+_DARK = COLORS.copy()
+
+def set_appearance(root, dark):
+    COLORS.update(_DARK)
+    if not dark:
+        COLORS.update(bg="#f3f4ee",panel="#ffffff",panel_alt="#e6ede8",text="#172b2d",muted="#425c59",
+                      accent="#71cbb9",selected="#cadeda",unknown="#53605e")
+    apply_theme(root)

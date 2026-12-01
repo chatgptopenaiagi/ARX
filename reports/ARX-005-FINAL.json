@@ -1,0 +1,270 @@
+{
+  "mission": "ARX-005",
+  "release": "ARX 5.0.0 Beta 1",
+  "package_version": "5.0.0b1",
+  "baseline_tag": "v4.0.1-beta.1",
+  "baseline_commit": "bca7232bce200bc22f9cd8fee34fe17fc6a0b604",
+  "development_branch": "development/arx-005",
+  "status": "Locally built and verified in the documented scope; broader engineering coverage remains partial.",
+  "baseline_discovery": {
+    "publication_utc": "2026-11-17T13:49:14Z",
+    "pypi_requested_version_absent": true,
+    "requested_git_tag_absent": true,
+    "local_existing_checkout": "Isolated release checkout based on the previous release tag"
+  },
+  "preserved": [
+    "Classic machine, software, project, compatibility, evidence and AI Compute interfaces",
+    "Legacy report reader and external Agent DNA baseline (129 records)",
+    "Tagged release history, version-specific installer identity and previously installed executable"
+  ],
+  "engines": [
+    "Provider resolution and process context",
+    "Interpreter-specific package metadata and wheel tags",
+    "Static project declarations and compatibility predicates",
+    "Production preflight and deterministic proposed-change evaluation",
+    "Contradictions, scope-aware history, report exchange and public-safe projection"
+  ],
+  "dimensions": {
+    "presence": [
+      "PRESENT",
+      "NOT_FOUND_IN_SCOPE",
+      "UNKNOWN"
+    ],
+    "resolution": [
+      "RESOLVED",
+      "NOT_ON_PATH",
+      "ALIAS",
+      "MULTIPLE_PROVIDERS",
+      "CONTEXT_REQUIRED",
+      "UNKNOWN"
+    ],
+    "execution_health": [
+      "HEALTHY",
+      "PROBE_FAILED",
+      "ACCESS_DENIED",
+      "TIMEOUT",
+      "NOT_TESTED",
+      "UNKNOWN"
+    ],
+    "compatibility": [
+      "COMPATIBLE",
+      "PARTIALLY_COMPATIBLE",
+      "INCOMPATIBLE",
+      "UNKNOWN",
+      "NOT_REQUIRED"
+    ],
+    "verification": [
+      "OBSERVED",
+      "INFERRED",
+      "HISTORICALLY_VERIFIED",
+      "FUNCTIONALLY_VERIFIED",
+      "STALE",
+      "NOT_TESTED"
+    ],
+    "project_relevance": [
+      "REQUIRED",
+      "OPTIONAL",
+      "ALTERNATIVE",
+      "NOT_REQUIRED",
+      "UNKNOWN"
+    ],
+    "resource_feasibility": [
+      "FEASIBLE",
+      "CONSTRAINED",
+      "INSUFFICIENT",
+      "UNKNOWN"
+    ]
+  },
+  "manifest_formats": [
+    ".csproj",
+    ".sln",
+    "androidmanifest.xml",
+    "build.gradle",
+    "build.gradle.kts",
+    "cargo.lock",
+    "cargo.toml",
+    "cmakelists.txt",
+    "compose.yaml",
+    "compose.yml",
+    "dockerfile",
+    "global.json",
+    "index.html",
+    "package-lock.json",
+    "package.json",
+    "pom.xml",
+    "pubspec.yaml",
+    "pyproject.toml",
+    "requirements.txt",
+    "settings.gradle",
+    "settings.gradle.kts"
+  ],
+  "targets": [
+    "whl",
+    "exe",
+    "msi",
+    "zip",
+    "apk",
+    "aab",
+    "rust-native",
+    "native-library",
+    "flutter",
+    "web"
+  ],
+  "creative_catalog": [
+    "inkscape",
+    "gimp",
+    "krita",
+    "imagemagick",
+    "resvg",
+    "blender",
+    "freecad",
+    "librecad",
+    "fontforge",
+    "scribus",
+    "libreoffice",
+    "pandoc",
+    "typst",
+    "graphviz",
+    "drawio",
+    "mermaid",
+    "pencil",
+    "qgis",
+    "paraview",
+    "octave",
+    "veusz",
+    "matplotlib",
+    "ffmpeg",
+    "audacity",
+    "kdenlive",
+    "obs",
+    "playwright",
+    "axe",
+    "pillow",
+    "opencv"
+  ],
+  "confirmed_reuse": [
+    "ARX 4 GPU reconciliation, resource pressure, evidence types and version predicates",
+    "ARX portable build and Inno side-by-side installation contract",
+    "Existing ISF schema-3 validated writer used on an isolated copy"
+  ],
+  "verification": "ARX-005-VERIFICATION.json",
+  "measurements": {
+    "quick": {
+      "wall_seconds": 2.04225,
+      "locations_examined": 114,
+      "provider_probes": 0,
+      "probe_timeouts": 0,
+      "process_peak_working_set_bytes": 42598400,
+      "duration_seconds": 2.04212,
+      "directories_examined": 114,
+      "directory_entries_examined": 10750,
+      "truncated_directories": 0,
+      "access_denied_locations": 0,
+      "bytes": 117622
+    },
+    "standard": {
+      "wall_seconds": 2.6837,
+      "locations_examined": 114,
+      "provider_probes": 2,
+      "probe_timeouts": 0,
+      "process_peak_working_set_bytes": 43732992,
+      "duration_seconds": 2.68358,
+      "directories_examined": 140,
+      "directory_entries_examined": 12574,
+      "truncated_directories": 2,
+      "access_denied_locations": 0,
+      "bytes": 181274
+    },
+    "deep": {
+      "wall_seconds": 2.33031,
+      "locations_examined": 135,
+      "provider_probes": 2,
+      "probe_timeouts": 0,
+      "process_peak_working_set_bytes": 44756992,
+      "duration_seconds": 2.33011,
+      "directories_examined": 145,
+      "directory_entries_examined": 12642,
+      "truncated_directories": 2,
+      "access_denied_locations": 0,
+      "bytes": 205703
+    },
+    "compare": {
+      "wall_seconds": 0.01933,
+      "comparable": false
+    }
+  },
+  "scope_counts": {
+    "providers_supported": 92,
+    "capability_groups": 24,
+    "present": 76,
+    "creative_observed": 30,
+    "creative_historical": 30,
+    "python_records": 12,
+    "python_aliases": 2,
+    "environments_with_torch_metadata": 0,
+    "cuda_toolkits": 1,
+    "android_sdks": 2,
+    "database_services": 6,
+    "rust_android_target_directories": 4,
+    "native_compilers": 2
+  },
+  "tests": {
+    "non_gui": 274,
+    "isolated_gui": 41,
+    "failed": 0,
+    "skipped": 0,
+    "total": 315
+  },
+  "release_artifacts": [
+    {
+      "name": "ARX-5.0.0-beta.1-CLI-Windows-x64.exe",
+      "bytes": 13570644,
+      "sha256": "c8cfb877201869cd6ba785b4ec1bd3390b4360bdb20151a4ae024fd8e7a864d0"
+    },
+    {
+      "name": "ARX-5.0.0-beta.1-ISF-integration.zip",
+      "bytes": 54082,
+      "sha256": "00e6929768b5e54c00bb147038e9261ffeadc4b8507f5d249addbcaec414c05b"
+    },
+    {
+      "name": "ARX-5.0.0-beta.1-Setup-Windows-x64.exe",
+      "bytes": 15791608,
+      "sha256": "85a74e8cbc4997047a8c32f1d58bba09150c3f3d718b36dc4c6c42c1fb850fb5"
+    },
+    {
+      "name": "ARX-5.0.0-beta.1-Windows-x64.zip",
+      "bytes": 17482981,
+      "sha256": "63e78b629cc618a4f08b85a4fde9a921bfb261f3024b87bcaaf5ba21c1e8e079"
+    },
+    {
+      "name": "ARX-5.0.0-beta.1-offline-wheels.zip",
+      "bytes": 347666,
+      "sha256": "bf8e19cc0c79749882d20288bb4ef59db04c2b948fc0339eabe8e09ebd8e209d"
+    },
+    {
+      "name": "arx_prescanner-5.0.0b1-py3-none-any.whl",
+      "bytes": 209647,
+      "sha256": "2b9bbc7d628723a14249ed748121ce8a41825cf093c2a4a65a7891da97c661d3"
+    },
+    {
+      "name": "arx_prescanner-5.0.0b1.tar.gz",
+      "bytes": 242928,
+      "sha256": "2934cdce2e905c54fe86b13d83370dbcc66e9cadc8624cd867f8364534f72475"
+    }
+  ],
+  "publication": "Historical engineering acceptance preceding this public testing prerelease.",
+  "limitations": [
+    "Project analysis reads bounded static declarations. Dynamic Gradle configuration, transitive dependency graphs, signing material, and full Gradle/JDK/CUDA compatibility matrices remain unresolved where direct evidence is unavailable.",
+    "Prediction evaluates declared version constraints, observed native targets and an explicitly sized workspace. Component-level download, extraction, installation and peak build-space estimates require measured inputs; this release does not infer them from project names.",
+    "Windows provider discovery is scoped. Two directories reached the entry limit in standard and deep measurements. The recorded Python package sets cover the observed interpreter prefixes and supported metadata. User-site, embedded or unselected providers may require additional roots or explicit runtime verification.",
+    "GPU driver queries and DLL inventory do not validate native library loading or GPU execution in each Python environment. Shared GPU memory and unsupported architecture details can remain unknown. Device correlation for the RTX 3050 disagreement is inferred.",
+    "The ISF bridge has been tested with the local schema-3 validated writer on a separate database copy. Live import, public release and signing require separate authorization.",
+    "The installer and portable application were exercised on this Windows x64 workstation. Physical Android execution, production signing, a full screen-reader/DPI matrix, and actual builds of every candidate project were outside these acceptance runs.",
+    "PDF and XLSX summaries were exercised from Python with their optional libraries. The standalone frozen builds were verified with the built-in report formats."
+  ],
+  "isolated_registry_session": {
+    "completed_utc": "2026-11-30T19:29:07.839431+00:00",
+    "release_artifacts_registered": 7
+  },
+  "public_release_url": "https://github.com/chatgptopenaiagi/ARX/releases/tag/v5.0.0-beta.1"
+}

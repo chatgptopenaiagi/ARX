@@ -39,20 +39,20 @@ def test_installer_uses_real_license_and_complete_windows_entries():
 
 
 def test_patch_prerelease_version_and_artifact_identity_are_consistent():
-    assert '#define MyAppVersion "4.0.1b1"' in INSTALLER
-    assert '#define MyAppFileVersion "4.0.1.1"' in INSTALLER
-    assert '#define MyArtifactVersion "4.0.1-beta.1"' in INSTALLER
-    assert '#define MyAppDisplayName "ARX 4.0.1 Beta 1"' in INSTALLER
+    assert '#define MyAppVersion "5.0.0b1"' in INSTALLER
+    assert '#define MyAppFileVersion "5.0.0.1"' in INSTALLER
+    assert '#define MyArtifactVersion "5.0.0-beta.1"' in INSTALLER
+    assert '#define MyAppDisplayName "ARX 5.0.0 Beta 1"' in INSTALLER
     assert "VersionInfoVersion={#MyAppFileVersion}" in INSTALLER
     assert "VersionInfoProductVersion={#MyAppFileVersion}" in INSTALLER
     assert "OutputBaseFilename=ARX-{#MyArtifactVersion}-Setup-Windows-x64" in INSTALLER
-    assert "[string]$Version = '4.0.1b1'" in BUILD_SCRIPT
+    assert "[string]$Version = '5.0.0b1'" in BUILD_SCRIPT
     assert 'ARX-$ArtifactVersion-Setup-Windows-x64' in BUILD_SCRIPT
-    assert "[string]$Version = '4.0.1b1'" in PACKAGE_SCRIPT
+    assert "[string]$Version = '5.0.0b1'" in PACKAGE_SCRIPT
     assert "ARX-Desktop-win-x64-v$ArtifactVersion.zip" in PACKAGE_SCRIPT
-    assert "StringStruct('ProductName', 'ARX 4')" in VERSION_INFO
-    assert "StringStruct('ProductVersion', '4.0.1b1')" in VERSION_INFO
-    assert "filevers=(4, 0, 1, 1)" in VERSION_INFO
+    assert "StringStruct('ProductName', 'ARX 5')" in VERSION_INFO
+    assert "StringStruct('ProductVersion', '5.0.0b1')" in VERSION_INFO
+    assert "filevers=(5, 0, 0, 1)" in VERSION_INFO
 
 
 @pytest.mark.parametrize(
@@ -65,7 +65,7 @@ def test_patch_prerelease_version_and_artifact_identity_are_consistent():
         ("4.0.0b5", "4.0.0-b5", "4.0.0.5"),
         ("4.0.0b6", "4.0.0-b6", "4.0.0.6"),
         ("4.0.0b7", "4.0.0-beta.7", "4.0.0.7"),
-        ("4.0.1b1", "4.0.1-beta.1", "4.0.1.1"),
+        ("5.0.0b1", "5.0.0-beta.1", "5.0.0.1"),
     ],
 )
 def test_release_version_normalization(package_version, artifact_version, file_version):

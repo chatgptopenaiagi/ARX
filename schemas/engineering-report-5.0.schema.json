@@ -1,0 +1,443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARX engineering observation 5.0",
+  "type": "object",
+  "required": [
+    "android",
+    "capabilities",
+    "compatibility",
+    "contradictions",
+    "creative_tools",
+    "databases",
+    "evidence",
+    "generated_at",
+    "gpu_compute",
+    "historical_comparison",
+    "limitations",
+    "machine",
+    "native_toolchains",
+    "observation",
+    "process_context",
+    "production_preflight",
+    "project",
+    "providers",
+    "python_environments",
+    "recommendations",
+    "resources",
+    "scanner",
+    "schema_version"
+  ],
+  "properties": {
+    "android": {
+      "type": "object"
+    },
+    "capabilities": {
+      "type": "object"
+    },
+    "creative_tools": {
+      "type": "object"
+    },
+    "databases": {
+      "type": "object"
+    },
+    "gpu_compute": {
+      "type": "object"
+    },
+    "machine": {
+      "type": "object"
+    },
+    "native_toolchains": {
+      "type": "object"
+    },
+    "process_context": {
+      "type": "object"
+    },
+    "providers": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "adb",
+          "apksigner",
+          "audacity",
+          "axe",
+          "blender",
+          "cargo",
+          "cargo-ndk",
+          "cl",
+          "clang",
+          "clinfo",
+          "clippy",
+          "cmake",
+          "conda",
+          "dart",
+          "docker",
+          "dotnet",
+          "drawio",
+          "duckdb",
+          "emulator",
+          "ffmpeg",
+          "ffprobe",
+          "flutter",
+          "fontforge",
+          "freecad",
+          "gcc",
+          "gh",
+          "gimp",
+          "git",
+          "go",
+          "gradle",
+          "gradlew",
+          "graphviz",
+          "imagemagick",
+          "inkscape",
+          "iscc",
+          "java",
+          "javac",
+          "kdenlive",
+          "kotlin",
+          "krita",
+          "librecad",
+          "libreoffice",
+          "mariadb",
+          "mariadbd",
+          "matplotlib",
+          "maturin",
+          "mermaid",
+          "msbuild",
+          "mvn",
+          "mysql",
+          "mysqld",
+          "ninja",
+          "node",
+          "npm",
+          "nvcc",
+          "nvidia-smi",
+          "obs",
+          "octave",
+          "opencv",
+          "pandoc",
+          "paraview",
+          "pencil",
+          "pg_config",
+          "pillow",
+          "pip",
+          "playwright",
+          "pnpm",
+          "postgres",
+          "psql",
+          "pwsh",
+          "py",
+          "pyinstaller",
+          "python",
+          "qgis",
+          "resvg",
+          "rustc",
+          "rustfmt",
+          "rustup",
+          "scribus",
+          "sdkmanager",
+          "sqlcmd",
+          "sqlite3",
+          "sqllocaldb",
+          "sqlservr",
+          "typst",
+          "veusz",
+          "vulkaninfo",
+          "wix",
+          "wsl",
+          "yarn",
+          "zipalign",
+          "android-sdk"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "presence": {
+            "enum": [
+              "PRESENT",
+              "NOT_FOUND_IN_SCOPE",
+              "UNKNOWN"
+            ]
+          },
+          "resolution": {
+            "enum": [
+              "RESOLVED",
+              "NOT_ON_PATH",
+              "ALIAS",
+              "MULTIPLE_PROVIDERS",
+              "CONTEXT_REQUIRED",
+              "UNKNOWN"
+            ]
+          },
+          "execution_health": {
+            "enum": [
+              "HEALTHY",
+              "PROBE_FAILED",
+              "ACCESS_DENIED",
+              "TIMEOUT",
+              "NOT_TESTED",
+              "UNKNOWN"
+            ]
+          },
+          "compatibility": {
+            "enum": [
+              "COMPATIBLE",
+              "PARTIALLY_COMPATIBLE",
+              "INCOMPATIBLE",
+              "UNKNOWN",
+              "NOT_REQUIRED"
+            ]
+          },
+          "verification": {
+            "enum": [
+              "OBSERVED",
+              "INFERRED",
+              "HISTORICALLY_VERIFIED",
+              "FUNCTIONALLY_VERIFIED",
+              "STALE",
+              "NOT_TESTED"
+            ]
+          },
+          "project_relevance": {
+            "enum": [
+              "REQUIRED",
+              "OPTIONAL",
+              "ALTERNATIVE",
+              "NOT_REQUIRED",
+              "UNKNOWN"
+            ]
+          },
+          "resource_feasibility": {
+            "enum": [
+              "FEASIBLE",
+              "CONSTRAINED",
+              "INSUFFICIENT",
+              "UNKNOWN"
+            ]
+          },
+          "id": {
+            "enum": [
+              "adb",
+              "apksigner",
+              "audacity",
+              "axe",
+              "blender",
+              "cargo",
+              "cargo-ndk",
+              "cl",
+              "clang",
+              "clinfo",
+              "clippy",
+              "cmake",
+              "conda",
+              "dart",
+              "docker",
+              "dotnet",
+              "drawio",
+              "duckdb",
+              "emulator",
+              "ffmpeg",
+              "ffprobe",
+              "flutter",
+              "fontforge",
+              "freecad",
+              "gcc",
+              "gh",
+              "gimp",
+              "git",
+              "go",
+              "gradle",
+              "gradlew",
+              "graphviz",
+              "imagemagick",
+              "inkscape",
+              "iscc",
+              "java",
+              "javac",
+              "kdenlive",
+              "kotlin",
+              "krita",
+              "librecad",
+              "libreoffice",
+              "mariadb",
+              "mariadbd",
+              "matplotlib",
+              "maturin",
+              "mermaid",
+              "msbuild",
+              "mvn",
+              "mysql",
+              "mysqld",
+              "ninja",
+              "node",
+              "npm",
+              "nvcc",
+              "nvidia-smi",
+              "obs",
+              "octave",
+              "opencv",
+              "pandoc",
+              "paraview",
+              "pencil",
+              "pg_config",
+              "pillow",
+              "pip",
+              "playwright",
+              "pnpm",
+              "postgres",
+              "psql",
+              "pwsh",
+              "py",
+              "pyinstaller",
+              "python",
+              "qgis",
+              "resvg",
+              "rustc",
+              "rustfmt",
+              "rustup",
+              "scribus",
+              "sdkmanager",
+              "sqlcmd",
+              "sqlite3",
+              "sqllocaldb",
+              "sqlservr",
+              "typst",
+              "veusz",
+              "vulkaninfo",
+              "wix",
+              "wsl",
+              "yarn",
+              "zipalign",
+              "android-sdk"
+            ]
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "architecture": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "presence",
+          "resolution",
+          "execution_health",
+          "compatibility",
+          "verification",
+          "project_relevance",
+          "resource_feasibility",
+          "id",
+          "path",
+          "version",
+          "architecture",
+          "locations",
+          "evidence"
+        ]
+      }
+    },
+    "resources": {
+      "type": "object"
+    },
+    "compatibility": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "limitations": {
+      "type": "array"
+    },
+    "production_preflight": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "python_environments": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "recommendations": {
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "5.0"
+    },
+    "scanner": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "ARX"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "generated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "observation": {
+      "type": "object"
+    },
+    "project": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "historical_comparison": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

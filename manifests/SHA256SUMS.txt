@@ -1,0 +1,7 @@
+c8cfb877201869cd6ba785b4ec1bd3390b4360bdb20151a4ae024fd8e7a864d0  ARX-5.0.0-beta.1-CLI-Windows-x64.exe
+00e6929768b5e54c00bb147038e9261ffeadc4b8507f5d249addbcaec414c05b  ARX-5.0.0-beta.1-ISF-integration.zip
+85a74e8cbc4997047a8c32f1d58bba09150c3f3d718b36dc4c6c42c1fb850fb5  ARX-5.0.0-beta.1-Setup-Windows-x64.exe
+63e78b629cc618a4f08b85a4fde9a921bfb261f3024b87bcaaf5ba21c1e8e079  ARX-5.0.0-beta.1-Windows-x64.zip
+bf8e19cc0c79749882d20288bb4ef59db04c2b948fc0339eabe8e09ebd8e209d  ARX-5.0.0-beta.1-offline-wheels.zip
+2b9bbc7d628723a14249ed748121ce8a41825cf093c2a4a65a7891da97c661d3  arx_prescanner-5.0.0b1-py3-none-any.whl
+2934cdce2e905c54fe86b13d83370dbcc66e9cadc8624cd867f8364534f72475  arx_prescanner-5.0.0b1.tar.gz

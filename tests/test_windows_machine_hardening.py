@@ -57,7 +57,7 @@ def test_windows_scan_passes_python_and_msvc_inventory_to_gpu_analysis(monkeypat
         captured.update(kwargs)
         return {}
     monkeypatch.setattr("arx.machine.windows.detect_gpu_compute", detect)
-    report = scan_machine(deep=True)
+    report = scan_machine(deep=True, verify_runtimes=True)
     assert captured["python_providers"] is python
     assert captured["msvc"] is msvc
     assert report["python_installations"] is python

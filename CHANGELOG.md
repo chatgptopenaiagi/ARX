@@ -1,3 +1,7 @@
+# ARX 5.0.0 Beta 1 · 5.0.0b1
+
+Provider presence and execution health are independent. Added passive project-aware observation, a new Engineering workspace, scoped history, production preflight and optional ISF exchange. See [release notes](docs/release-notes-5.0.0-beta.1.md).
+
 # Changelog
 
 ## 4.0.1b1 - 2026-11-17

@@ -83,6 +83,7 @@ class ARXDesktopApp(tk.Tk):
         self.minsize(900, 600)
         apply_theme(self)
         self._build()
+        self.update_idletasks()
         self._restore_ui_state()
         self.protocol("WM_DELETE_WINDOW", self._close)
         self._poll_id = self.after(100, self._poll)
@@ -91,12 +92,16 @@ class ARXDesktopApp(tk.Tk):
         self._build_menu()
         header = ttk.Frame(self, padding=(18, 14))
         header.pack(fill="x")
+        icon = Path(__file__).resolve().parents[1]/"knowledge"/"arx.png"
+        if icon.is_file():
+            self.product_image=tk.PhotoImage(file=str(icon)).subsample(5,5)
+            ttk.Label(header,image=self.product_image).pack(side="left",padx=(0,12))
         title = ttk.Frame(header)
         title.pack(side="left")
         ttk.Label(title, text=PRODUCT_NAME, style="Title.TLabel").pack(anchor="w")
         ttk.Label(
             title,
-            text="Project-Aware Compatibility Intelligence · Release Candidate",
+            text="Universal Engineering Intelligence · Beta 1",
             style="Subtitle.TLabel",
         ).pack(anchor="w")
         self.details_button = ttk.Button(
@@ -145,6 +150,14 @@ class ARXDesktopApp(tk.Tk):
         from .ai_compute import AIComputePanel
         self.ai_compute = AIComputePanel(self.tabs, self)
         self.tabs.add(self.ai_compute, text="AI Compute")
+        from .engineering import EngineeringPanel
+        self.engineering = EngineeringPanel(self.tabs,self)
+        self.tabs.add(self.engineering,text="Engineering")
+        self.tabs.select(self.engineering)
+        try:
+            self.iconbitmap(str(Path(__file__).resolve().parents[1]/"knowledge"/"arx.ico"))
+        except tk.TclError:
+            pass
 
     def _build_menu(self) -> None:
         menu = tk.Menu(self, tearoff=False)
@@ -569,7 +582,7 @@ class ARXDesktopApp(tk.Tk):
                     status.upper(),
                     record.version if record else "",
                     record.path if record else "",
-                    "Healthy" if record and record.detected else "Unavailable",
+                    getattr(record,"execution_health","NOT_TESTED") if record and record.detected else "NOT_FOUND_IN_SCOPE",
                     evidence,
                 ),
                 tags=(status,),
@@ -1255,6 +1268,8 @@ def run(ai_report=None) -> None:
     if ai_report:
         app.ai_compute.accept_inventory(app.ai_compute.read_saved(ai_report))
         app.tabs.select(app.ai_compute)
+    elif app.tabs.select()==str(app.engineering):
+        app.after_idle(app.engineering.scan)
     app.mainloop()
 
 

@@ -17,9 +17,14 @@ def capabilities(machine):
     for cap,tool in mapping.items():
         ok=bool(tools.get(tool) and tools[tool].detected)
         if cap=="python.available" and machine.get("python_installations"):ok=any(item.get("healthy") for item in machine["python_installations"])
+        if cap=="python.available" and not ok and machine.get("python_installations") and any(x.get("healthy") is None for x in machine["python_installations"]):
+            result[cap]=Capability(cap,Status.PARTIAL,"Python provider observed; runtime health untested")
+            continue
         if cap=="android.sdk" and not ok:ok=any(hints.get(k,{}).get("detected") for k in ("android_home","android_sdk_root"))
         label="healthy Python runtime" if cap=="python.available" and machine.get("python_installations") else "Android SDK" if cap=="android.sdk" else "CUDA Toolkit compiler (nvcc)" if cap=="cuda" else tool
         result[cap]=Capability(cap,Status.READY if ok else Status.MISSING,f"{label} {'detected' if ok else 'not detected'}")
+        if tools.get(tool) and getattr(tools[tool],"execution_health",None) in {"PROBE_FAILED","ACCESS_DENIED","TIMEOUT"}:
+            result[cap]=Capability(cap,Status.PARTIAL,f"{label} present; execution probe failed in this process context")
     composites={"python_development":["python.available"],"node_development":["node.available"],"android_java_build":["java.jdk","android.sdk"],"android.native.build":["java.jdk","android.sdk","cmake","ninja"],"flutter.android.build":["flutter","java.jdk","android.sdk","adb"],"windows_cpp_build":["visualstudio.cpp","cmake"],"cuda_compute":["cuda"]}
     for name,deps in composites.items():
         states=[result[d].status for d in deps];status=Status.READY if all(x==Status.READY for x in states) else Status.BLOCKED if all(x==Status.MISSING for x in states) else Status.PARTIAL;missing=[d for d in deps if result[d].status!=Status.READY];result[name]=Capability(name,status,"All dependencies detected" if not missing else "Missing: "+", ".join(missing),deps)

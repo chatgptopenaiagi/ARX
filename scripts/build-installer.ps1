@@ -1,5 +1,5 @@
 param(
-    [string]$Version = '4.0.1b1',
+    [string]$Version = '5.0.0b1',
     [string]$IsccPath,
     [string]$ReleaseRoot = ''
 )

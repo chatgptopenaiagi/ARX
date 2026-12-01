@@ -8,7 +8,12 @@ def main(argv=None):
     parser.add_argument("--project-ui-smoke-test",nargs=2,metavar=("PROJECT","OUTPUT"))
     parser.add_argument("--ai-ui-smoke-test",nargs=3,metavar=("PYTHON","INVENTORY","OUTPUT"))
     parser.add_argument("--ai-report",type=Path)
+    parser.add_argument("--engineering-scan",type=Path,help="Observe using the packaged engineering engine and save a new JSON file")
     args,_=parser.parse_known_args(argv)
+    if args.engineering_scan:
+        from arx.engineering.engine import observe
+        from arx.engineering.reports import export
+        export(args.engineering_scan,observe());return 0
     if args.ai_ui_smoke_test:
         from .ai_compute import ai_ui_smoke_test
         result=ai_ui_smoke_test(*args.ai_ui_smoke_test)

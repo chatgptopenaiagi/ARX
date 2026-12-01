@@ -1,0 +1,324 @@
+{
+  "version": "5.0.0b1",
+  "unpublished": true,
+  "tests": {
+    "non_gui": 274,
+    "isolated_gui": 41,
+    "failed": 0,
+    "skipped": 0,
+    "total": 315
+  },
+  "legacy_reader": {
+    "original_unchanged": true,
+    "version": "4.0.1b1",
+    "rustc": "PRESENT / PROBE_FAILED",
+    "cargo": "PRESENT / PROBE_FAILED",
+    "gradle": "PRESENT / ACCESS_DENIED"
+  },
+  "rust_acceptance": {
+    "A": "PRESENT / HEALTHY; version 1.100.1",
+    "B": "PRESENT / PROBE_FAILED; native error 183 in ordinary desktop context",
+    "C": "PRESENT / NOT_ON_PATH; isolated PATH",
+    "D": "PRESENT / PROBE_FAILED; disposable Rustup home without a default toolchain",
+    "E": "NOT_FOUND_IN_SCOPE; isolated PATH and empty Cargo home",
+    "F": "FUNCTIONALLY_VERIFIED; fixed compile, test and execution in the identified initialized shell",
+    "G": "Four Android target directories observed; physical device execution NOT_TESTED"
+  },
+  "installer": {
+    "install_exit": 0,
+    "product_version": "5.0.0b1",
+    "payload_matches": true,
+    "scan_exit": 0,
+    "scan_schema": "5.0",
+    "gui_exit": 0,
+    "gui": {
+      "quick_machine_rows": 22,
+      "deep_machine_rows": 34,
+      "software_title": "ARX.exe",
+      "compatibility": "PARTIAL",
+      "compatibility_checks": 1,
+      "evidence_rows": 32,
+      "export_exists": true
+    },
+    "duplicate_exit": 7,
+    "uninstall_exit": 0,
+    "registration_removed": true,
+    "application_removed": true,
+    "baselines_unchanged": true
+  },
+  "portable": {
+    "sqlite_fts5": "FUNCTIONALLY_VERIFIED",
+    "payload_files": 80,
+    "standalone_scan": true,
+    "standalone_html": true,
+    "scan": true,
+    "forecast_storage_conflict": true
+  },
+  "wheel": {
+    "export_csv": true,
+    "quick_scan": true,
+    "version": "5.0.0b1",
+    "origin_verified": true,
+    "offline": true,
+    "python": "Python 3.13.0",
+    "installed": true
+  },
+  "optional_exports": {
+    "xlsx_rows": 93,
+    "pdf_pages": 3,
+    "reportlab": "4.4.9",
+    "openpyxl": "3.1.5"
+  },
+  "isf": {
+    "schema": "arx-isf/1",
+    "dry_run_records": 92,
+    "isolated_writer_replay_duplicates": 92,
+    "invalid_batch_rolled_back": true,
+    "registry_schema": 3,
+    "live_import": false,
+    "registered_component_sha256": "1a1b829ba8b802c15fdce9a5e8aa620fde5f4e6bd090de0c6f80b98a798a9c76"
+  },
+  "gpu_vram": [
+    {
+      "wmi_bytes": 4293918720,
+      "nvidia_bytes": 6442450944,
+      "correlation": "INFERRED"
+    }
+  ],
+  "ui": {
+    "source_startup_seconds": 1.229,
+    "image": "docs/images/engineering-rust-evidence.png",
+    "dimensions": [
+      1276,
+      839
+    ],
+    "sample": "Sanitized regression fixture"
+  },
+  "projects": {
+    "static-web": {
+      "languages": [
+        "HTML"
+      ],
+      "targets": [
+        "web"
+      ],
+      "rules": 0,
+      "requirements": 0,
+      "manifests": 1,
+      "project_parse_seconds": 0.00145,
+      "scan_seconds": 2.3796,
+      "preflight": {
+        "web": "NOT_REQUIRED"
+      },
+      "database_declarations": 0,
+      "creative_declarations": 0
+    },
+    "rust": {
+      "languages": [
+        "Rust"
+      ],
+      "targets": [
+        "rust-native"
+      ],
+      "rules": 2,
+      "requirements": 2,
+      "manifests": 2,
+      "project_parse_seconds": 0.00185,
+      "scan_seconds": 2.26485,
+      "preflight": {
+        "rust-native": "UNKNOWN"
+      },
+      "database_declarations": 0,
+      "creative_declarations": 0
+    },
+    "android": {
+      "languages": [
+        "Android",
+        "Gradle",
+        "JavaScript"
+      ],
+      "targets": [
+        "aab",
+        "apk"
+      ],
+      "rules": 21,
+      "requirements": 21,
+      "manifests": 14,
+      "project_parse_seconds": 0.01198,
+      "scan_seconds": 2.318,
+      "preflight": {
+        "aab": "UNKNOWN",
+        "apk": "UNKNOWN"
+      },
+      "database_declarations": 0,
+      "creative_declarations": 0
+    },
+    "native": {
+      "languages": [
+        "C/C++"
+      ],
+      "targets": [
+        "native-library"
+      ],
+      "rules": 2,
+      "requirements": 2,
+      "manifests": 1,
+      "project_parse_seconds": 0.00145,
+      "scan_seconds": 2.35292,
+      "preflight": {
+        "native-library": "UNKNOWN"
+      },
+      "database_declarations": 0,
+      "creative_declarations": 0
+    },
+    "python-scientific": {
+      "languages": [
+        "HTML",
+        "Python"
+      ],
+      "targets": [
+        "web",
+        "whl"
+      ],
+      "rules": 47,
+      "requirements": 47,
+      "manifests": 11,
+      "project_parse_seconds": 0.0369,
+      "scan_seconds": 2.43034,
+      "preflight": {
+        "web": "NOT_REQUIRED",
+        "whl": "BLOCKED"
+      },
+      "database_declarations": 0,
+      "creative_declarations": 0
+    },
+    "web-creative": {
+      "languages": [
+        "JavaScript"
+      ],
+      "targets": [],
+      "rules": 2,
+      "requirements": 2,
+      "manifests": 2,
+      "project_parse_seconds": 0.003,
+      "scan_seconds": 2.24572,
+      "preflight": {},
+      "database_declarations": 0,
+      "creative_declarations": 2
+    },
+    "database": {
+      "languages": [
+        "JavaScript",
+        "Python"
+      ],
+      "targets": [],
+      "rules": 47,
+      "requirements": 47,
+      "manifests": 3,
+      "project_parse_seconds": 0.00818,
+      "scan_seconds": 2.31198,
+      "preflight": {},
+      "database_declarations": 2,
+      "creative_declarations": 0
+    },
+    "rust-database": {
+      "languages": [
+        "Rust"
+      ],
+      "targets": [
+        "rust-native"
+      ],
+      "rules": 2,
+      "requirements": 2,
+      "manifests": 2,
+      "project_parse_seconds": 0.00672,
+      "scan_seconds": 2.40522,
+      "preflight": {
+        "rust-native": "UNKNOWN"
+      },
+      "database_declarations": 1,
+      "creative_declarations": 0
+    },
+    "native-python": {
+      "languages": [
+        "Python",
+        "Rust"
+      ],
+      "targets": [
+        "native-library",
+        "whl"
+      ],
+      "rules": 3,
+      "requirements": 3,
+      "manifests": 3,
+      "project_parse_seconds": 0.00418,
+      "scan_seconds": 2.41572,
+      "preflight": {
+        "native-library": "UNKNOWN",
+        "whl": "UNKNOWN"
+      },
+      "database_declarations": 0,
+      "creative_declarations": 0
+    }
+  },
+  "measurement": {
+    "quick": {
+      "wall_seconds": 2.04225,
+      "locations_examined": 114,
+      "provider_probes": 0,
+      "probe_timeouts": 0,
+      "process_peak_working_set_bytes": 42598400,
+      "duration_seconds": 2.04212,
+      "directories_examined": 114,
+      "directory_entries_examined": 10750,
+      "truncated_directories": 0,
+      "access_denied_locations": 0,
+      "bytes": 117622
+    },
+    "standard": {
+      "wall_seconds": 2.6837,
+      "locations_examined": 114,
+      "provider_probes": 2,
+      "probe_timeouts": 0,
+      "process_peak_working_set_bytes": 43732992,
+      "duration_seconds": 2.68358,
+      "directories_examined": 140,
+      "directory_entries_examined": 12574,
+      "truncated_directories": 2,
+      "access_denied_locations": 0,
+      "bytes": 181274
+    },
+    "deep": {
+      "wall_seconds": 2.33031,
+      "locations_examined": 135,
+      "provider_probes": 2,
+      "probe_timeouts": 0,
+      "process_peak_working_set_bytes": 44756992,
+      "duration_seconds": 2.33011,
+      "directories_examined": 145,
+      "directory_entries_examined": 12642,
+      "truncated_directories": 2,
+      "access_denied_locations": 0,
+      "bytes": 205703
+    },
+    "compare": {
+      "wall_seconds": 0.01933,
+      "comparable": false
+    }
+  },
+  "scope_counts": {
+    "providers_supported": 92,
+    "capability_groups": 24,
+    "present": 76,
+    "creative_observed": 30,
+    "creative_historical": 30,
+    "python_records": 12,
+    "python_aliases": 2,
+    "environments_with_torch_metadata": 0,
+    "cuda_toolkits": 1,
+    "android_sdks": 2,
+    "database_services": 6,
+    "rust_android_target_directories": 4,
+    "native_compilers": 2
+  }
+}

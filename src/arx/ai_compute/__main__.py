@@ -14,14 +14,14 @@ def configure(parser):
     parser.add_argument("--benchmark", action="store_true", help="Verify and run six short benchmarks")
     parser.add_argument("--preserve", action="store_true", help="Copy packages from one explicitly selected, verified interpreter")
     parser.add_argument("--preserve-to", help="Preservation parent directory; always creates a unique child")
-    parser.add_argument("--reports-dir", help="Report destination; defaults to a unique repair-workspace directory")
+    parser.add_argument("--reports-dir", help="Explicit report directory; otherwise emit JSON to standard output")
     return parser
 
 
 def run_cli(args):
     if args.preserve and (not args.interpreters or len(args.interpreters) != 1):
         raise ValueError("--preserve requires exactly one --python to prevent copying an unintended environment")
-    report = discover(args.root, interpreters=args.interpreters)
+    report = discover(args.root, interpreters=args.interpreters, verify_runtimes=bool(args.verify or args.benchmark or args.preserve))
     if args.verify or args.benchmark or args.preserve:
         for env in report["environments"]:
             if any(p["name"].lower()=="torch" for p in env.get("packages", [])):
@@ -32,6 +32,9 @@ def run_cli(args):
         if target is None: raise ValueError("Selected isolated environment did not pass all required verification checks")
         report["preservation"].append(preserve(target, args.preserve_to))
     destination = args.reports_dir or DEFAULT_ROOT/("ARX-AI-"+datetime.now().strftime("%Y%m%d-%H%M%S")+"-"+uuid.uuid4().hex[:6])
+    if not args.reports_dir:
+        print(json.dumps(report,indent=2))
+        return 2 if (args.verify or args.benchmark or args.preserve) and (not report["verification"] or any(v["health"]!="VERIFIED" for v in report["verification"])) else 0
     write_reports(report, destination)
     print(json.dumps({"reports":str(destination), "environments":len(report["environments"]), "verification":[{"environment":v["executable"], "health":v["health"]} for v in report["verification"]]}, indent=2))
     if (args.verify or args.benchmark or args.preserve) and not report["verification"]: return 2

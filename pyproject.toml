@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arx-prescanner"
-version = "4.0.1b1"
-description = "ARX 4 — Layered Project and GPU Compatibility Intelligence"
+version = "5.0.0b1"
+description = "ARX 5 — Layered Project and GPU Compatibility Intelligence"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -20,7 +20,7 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
     "Topic :: Software Development :: Quality Assurance",
 ]
-dependencies = ["tomli>=2; python_version < '3.11'"]
+dependencies = ["packaging>=23", "tomli>=2; python_version < '3.11'"]
 
 [project.urls]
 Homepage = "https://github.com/chatgptopenaiagi/ARX"
@@ -30,6 +30,7 @@ Issues = "https://github.com/chatgptopenaiagi/ARX/issues"
 Changelog = "https://github.com/chatgptopenaiagi/ARX/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
+reports = ["openpyxl>=3.1", "reportlab>=4"]
 dev = ["pytest>=8", "jsonschema>=4.23", "build>=1.2"]
 build = ["pyinstaller>=6.22"]
 release = ["build>=1.2,<2", "twine>=6,<8", "check-wheel-contents>=0.6,<1"]
@@ -45,7 +46,7 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-"arx.knowledge" = ["*.json"]
+"arx.knowledge" = ["*.json", "*.svg", "*.png", "*.ico"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

@@ -7,6 +7,7 @@ module treats the CUDA level printed by nvidia-smi as an installed toolkit.
 
 from __future__ import annotations
 
+from itertools import islice
 import json
 import os
 import re
@@ -16,6 +17,7 @@ import sys
 from pathlib import Path
 from typing import Callable, Iterable
 
+from arx.engineering.files import path_kind
 from arx.core.models import Evidence, EvidenceKind, utc_now
 from arx.core.subprocess import run_bounded
 
@@ -122,7 +124,7 @@ def _toolkit_roots(env: dict[str, str], program_files: str | None) -> list[tuple
             if value:
                 candidates.append((value, f"environment:{key}"))
     root = Path(program_files) / "NVIDIA GPU Computing Toolkit" / "CUDA" if program_files else None
-    if root and root.is_dir():
+    if root and (path_kind(root)=="directory"):
         try:
             candidates.extend((str(item), "known CUDA installation directory") for item in root.iterdir() if item.is_dir() and re.fullmatch(r"v\d+\.\d+", item.name, re.I))
         except OSError:
@@ -135,18 +137,23 @@ def _toolkit_roots(env: dict[str, str], program_files: str | None) -> list[tuple
 
 def _libraries(root: Path, names: Iterable[str]) -> list[dict]:
     results = []
-    for folder in (root / "bin", root / "lib" / "x64", root / "lib"):
-        if not folder.is_dir():
+    for folder in (root / "bin", root / "bin" / "x64", root / "lib" / "x64", root / "lib"):
+        if not (path_kind(folder)=="directory"):
             continue
         try:
-            entries = list(folder.iterdir())[:2048]
+            entries = sorted(islice(folder.iterdir(),2048),key=lambda path:path.name.lower())
         except OSError:
             continue
-        for name in names:
-            match = next((item for item in entries if item.is_file() and item.name.lower().startswith(name) and item.suffix.lower() in {".dll", ".lib"}), None)
-            if match:
-                runtime = match.suffix.lower() == ".dll"
-                results.append({"component": name, "path": str(match), "version": _version_from_path(match), "architecture": "x64", "scope": "global-toolkit", "artifact_kind": "runtime_library" if runtime else "import_library", "runtime_loadable": runtime, "development_link_role": not runtime})
+        for item in entries:
+            suffix=item.suffix.lower()
+            if suffix not in {".dll",".lib"} or not item.is_file():continue
+            component=next((name for name in names if item.name.lower().startswith(name)),None)
+            if component:
+                runtime=suffix==".dll"
+                results.append({"component":component,"path":str(item),"version":_version_from_path(item),
+                                "architecture":"x64" if folder.name.lower()=="x64" else None,"scope":"global-toolkit",
+                                "artifact_kind":"runtime_library" if runtime else "import_library",
+                                "runtime_loadable":runtime,"development_link_role":not runtime,"load_verification":"NOT_TESTED"})
     return results
 
 
@@ -162,9 +169,9 @@ def _tensorrt_roots(env: dict[str, str]) -> list[tuple[Path, list[str]]]:
             path = Path(entry)
             candidates.append((path.parent if path.name.casefold() in {"bin", "lib"} else path, "PATH entry"))
     known = Path(env.get("NVIDIA_AI_ROOT", r"C:\NVIDIA-AI"))
-    if known.is_dir():
+    if (path_kind(known)=="directory"):
         try:
-            candidates.extend((item, "bounded NVIDIA-AI root") for item in list(known.iterdir())[:64] if item.is_dir() and item.name.casefold().startswith("tensorrt-"))
+            candidates.extend((item, "bounded NVIDIA-AI root") for item in islice(known.iterdir(),64) if item.is_dir() and item.name.casefold().startswith("tensorrt-"))
         except OSError:
             pass
     unique: dict[str, tuple[Path, list[str]]] = {}
@@ -259,9 +266,9 @@ def _pytorch_architecture_status(pytorch: dict) -> dict:
     return {"state": "red" if unsupported else "green", "reason": f"Compiled architecture list {'excludes ' + ', '.join(sorted(unsupported)) if unsupported else 'explicitly includes detected devices'}"}
 
 
-def detect_gpu_compute(windows_gpus: object, *, env: dict[str, str] | None = None, runner: Callable[[list[str], int], dict] = _run, python_executable: str | None = None, python_providers: list[dict] | None = None, msvc: dict | None = None) -> dict:
+def detect_gpu_compute(windows_gpus: object, *, env: dict[str, str] | None = None, runner: Callable[[list[str], int], dict] = _run, python_executable: str | None = None, python_providers: list[dict] | None = None, msvc: dict | None = None, passive: bool = False, smi_path: str | None = None) -> dict:
     env = dict(os.environ if env is None else env)
-    smi = shutil.which("nvidia-smi")
+    smi = smi_path if passive else shutil.which("nvidia-smi")
     nvcc = shutil.which("nvcc")
     gpus = windows_gpus if isinstance(windows_gpus, list) else [windows_gpus] if windows_gpus else []
     hardware = [{"name": item.get("Name"), "pnp_device_id": item.get("PNPDeviceID"), "dedicated_vram_bytes": item.get("AdapterRAM"), "windows_driver_version": item.get("DriverVersion"), "video_processor": item.get("VideoProcessor"), "visible_to_windows": True, "compute_capability": None, "evidence": [_evidence(EvidenceKind.OBSERVED, "Win32_VideoController", item.get("Name"), "bounded CIM query")]} for item in gpus if isinstance(item, dict)]
@@ -293,7 +300,9 @@ def detect_gpu_compute(windows_gpus: object, *, env: dict[str, str] | None = Non
         nvcc_path = root / "bin" / "nvcc.exe"
         version = _version_from_path(root)
         health = "not_resolved"
-        if nvcc_path.is_file():
+        if not (path_kind(root)=="directory"):
+            continue
+        if nvcc_path.is_file() and not passive:
             result = runner([str(nvcc_path), "--version"], PROBE_TIMEOUT)
             version = parse_nvcc_version(result["stdout"] + result["stderr"]) or version
             health = "healthy" if result["ok"] else "probe_failed"
@@ -303,7 +312,7 @@ def detect_gpu_compute(windows_gpus: object, *, env: dict[str, str] | None = Non
     cudnn_inventory = [item for toolkit in toolkits for item in _libraries(Path(toolkit["root"]), ("cudnn",))]
     toolkit_tensorrt = [item for toolkit in toolkits for item in _libraries(Path(toolkit["root"]), ("nvinfer", "nvonnxparser"))]
     standalone_tensorrt = _standalone_tensorrt(env)
-    python = _select_framework_python(python_executable, python_providers)
+    python = None if passive else _select_framework_python(python_executable, python_providers)
     frameworks = _framework_probe(python, runner) if python else {"probe_status": "not_tested", "reason": "no usable Python provider resolved for framework probe", "tested_python_provider": None, "pytorch": {"installed": None, "probe_status": "not_tested"}, "onnxruntime": {"installed": None, "probe_status": "not_tested"}, "tensorrt_python": {"installed": None, "probe_status": "not_tested"}, "evidence": [_evidence(EvidenceKind.UNKNOWN, "Python provider inventory", "not tested", "framework probe provider selection", 1.0, "No healthy real Python provider resolved")]}
 
     contradictions = []
@@ -325,7 +334,7 @@ def detect_gpu_compute(windows_gpus: object, *, env: dict[str, str] | None = Non
         windows_vram = windows_nvidia_gpu.get("dedicated_vram_bytes")
         nvidia_vram = nvidia_gpus[0].get("dedicated_vram_bytes")
         if isinstance(nvidia_vram, int):
-            windows_nvidia_gpu["operational_vram"] = {"bytes": nvidia_vram, "source": "nvidia-smi memory.total", "status": "observed", "correlation": "single NVIDIA GPU in both inventories; shared PCI identifier not verified"}
+            windows_nvidia_gpu["operational_vram"] = {"bytes": nvidia_vram, "source": "nvidia-smi memory.total", "status": "observed", "correlation_status": "INFERRED", "correlation": "single NVIDIA GPU in both inventories; shared PCI identifier not verified"}
         if isinstance(windows_vram, int) and isinstance(nvidia_vram, int) and abs(windows_vram - nvidia_vram) >= 256 * 1024**2:
             contradictions.append({"code": "GPU_VRAM_SOURCE_DISAGREEMENT", "state": "yellow", "subject": nvidia_gpus[0].get("uuid") or nvidia_gpus[0].get("name"), "observations": [{"source": "Win32_VideoController.AdapterRAM", "value_bytes": windows_vram}, {"source": "nvidia-smi memory.total", "value_bytes": nvidia_vram}], "difference_bytes": abs(windows_vram - nvidia_vram), "interpretation": "WMI AdapterRAM can be limited or unreliable for modern adapters; healthy NVIDIA tooling is preferred for NVIDIA operational reporting", "remaining_uncertainty": "Single-device correlation lacks a shared PCI identifier from WMI"})
     msvc = msvc or {}

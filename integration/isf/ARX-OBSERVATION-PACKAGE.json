@@ -1,0 +1,30 @@
+{
+  "package": "ARX engineering intelligence",
+  "version": "5.0.0b1",
+  "exchange": "arx-isf/1",
+  "registry_write": "external validated ISF observe only",
+  "contracts": {
+    "architecture": "docs/arx5-engineering.md",
+    "provider_resolution": "src/arx/engineering/providers.py",
+    "provider_and_workload_catalog": "src/arx/engineering/catalog.py",
+    "compatibility_rules": "src/arx/engineering/projects.py",
+    "process_context": "src/arx/engineering/providers.py",
+    "resource_assessment": "src/arx/engineering/engine.py",
+    "schema": "schemas/engineering-report-5.0.schema.json",
+    "recovery": "src/arx/engineering/catalog.py",
+    "test_cases": "tests/test_engineering.py",
+    "legacy_case": "tests/fixtures/arx4-rust-183.json",
+    "verification": "reports/ARX-005-VERIFICATION.json",
+    "artifact_hashes": "manifests/SHA256SUMS.txt"
+  },
+  "import_sequence": [
+    "Export a report to arx-isf/1",
+    "Validate and prepare a local batch with arx isf-dry-run",
+    "Review the local batch and evidence references",
+    "Submit through the separately authorized ISF validated writer"
+  ],
+  "limitations": [
+    "Registry receipts belong to the importing Windows profile.",
+    "The exchange has no execution or repair operations."
+  ]
+}

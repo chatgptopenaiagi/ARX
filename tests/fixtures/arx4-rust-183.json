@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1",
+  "scanner": {
+    "name": "ARX",
+    "version": "4.0.1b1"
+  },
+  "generated_at": "2026-11-30T12:00:00+00:00",
+  "machine": {
+    "tools": {
+      "rust": {
+        "detected": false,
+        "path": "%USERPROFILE%\\.cargo\\bin\\rustc.EXE",
+        "version": null,
+        "notes": [
+          "exit 1"
+        ],
+        "evidence": [
+          {
+            "kind": "observed",
+            "source": "Rustup proxy",
+            "value": "could not create home directory (os error 183)"
+          }
+        ]
+      },
+      "cargo": {
+        "detected": false,
+        "path": "%USERPROFILE%\\.cargo\\bin\\cargo.EXE",
+        "version": null,
+        "evidence": [
+          {
+            "kind": "observed",
+            "value": "could not create home directory (os error 183)"
+          }
+        ]
+      }
+    }
+  }
+}

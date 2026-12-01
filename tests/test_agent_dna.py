@@ -260,6 +260,9 @@ def test_cli_validate_import_summary(tmp_path, baseline, capsys):
 
 def test_real_phase0_baseline_imports_when_available():
     path = Path(r"C:\Codex-Projects\ARX-Agent-DNA-Lab\codex-capability-baseline.json")
+    import os
+    if os.environ.get("ARX_PHASE0_BASELINE"):
+        path=Path(os.environ["ARX_PHASE0_BASELINE"])
     if not path.exists():
         pytest.skip("external Phase 0 acceptance evidence is not present")
     from arx.agent.importer import load_experimental_baseline

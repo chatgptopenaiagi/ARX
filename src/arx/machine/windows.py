@@ -19,9 +19,9 @@ def probe(name, spec, timeout=5):
     try:
         p=run_bounded([path,*spec[1:]],timeout=timeout,limit=64*1024,runner=subprocess.run)
         output=(p["stdout"]+"\n"+p["stderr"]).strip(); match=re.search(r"(?<!\d)(\d+(?:\.\d+){1,3}(?:[-+._a-zA-Z0-9]*)?)",output)
-        return ToolRecord(name,p["returncode"]==0,match.group(1) if match else None,path,[Evidence(EvidenceKind.OBSERVED,path,(output.splitlines() or [f"exit {p['returncode']}"])[0][:300],"safe version probe")],confidence=1 if p["returncode"]==0 else .7,notes=[] if p["returncode"]==0 else [f"exit {p['returncode']}"])
+        return ToolRecord(name,True,match.group(1) if match and p["returncode"]==0 else None,path,[Evidence(EvidenceKind.OBSERVED,path,(output.splitlines() or [f"exit {p['returncode']}"])[0][:300],"safe version probe")],confidence=1 if p["returncode"]==0 else .7,notes=[] if p["returncode"]==0 else [f"exit {p['returncode']}"],execution_health="HEALTHY" if p["returncode"]==0 else "PROBE_FAILED")
     except (OSError,subprocess.TimeoutExpired) as exc:
-        return ToolRecord(name,True,path=path,evidence=[Evidence(EvidenceKind.UNKNOWN,path,type(exc).__name__,"safe version probe",.5)],confidence=.5,notes=["probe failed"])
+        return ToolRecord(name,True,path=path,evidence=[Evidence(EvidenceKind.UNKNOWN,path,type(exc).__name__,"safe version probe",.5)],confidence=.5,notes=["probe failed"],execution_health="TIMEOUT" if isinstance(exc,subprocess.TimeoutExpired) else "ACCESS_DENIED" if isinstance(exc,PermissionError) else "PROBE_FAILED")
 
 def _known_tool_path(name):
     """Resolve selected Windows tools that installers intentionally omit from PATH."""
@@ -134,7 +134,8 @@ def discover_msvc():
     """Bounded physical-provider and current-context inventory; never activates a shell."""
     base=Path(os.environ.get("ProgramFiles(x86)",r"C:\Program Files (x86)"))/"Microsoft Visual Studio"
     providers=[]
-    if base.is_dir():
+    for base in dict.fromkeys((base, Path(os.environ.get("ProgramFiles",r"C:\Program Files"))/"Microsoft Visual Studio")):
+      if base.is_dir():
         try: editions=[item for version in list(base.iterdir())[:32] if version.is_dir() for item in list(version.iterdir())[:32] if item.is_dir()]
         except OSError: editions=[]
         for installation in editions:
@@ -165,7 +166,10 @@ def _ps(script,timeout=15):
         return json.loads(p.stdout) if p.returncode==0 and p.stdout.strip() else None
     except (OSError,subprocess.TimeoutExpired,json.JSONDecodeError): return None
 
-def scan_machine(deep=True):
+def scan_machine(deep=True, *, verify_runtimes=False):
+    if not verify_runtimes:
+        from arx.engineering.engine import observe, legacy_machine
+        return legacy_machine(observe("standard" if deep else "quick"))
     memory=_ps("Get-CimInstance Win32_OperatingSystem|Select TotalVisibleMemorySize,FreePhysicalMemory|ConvertTo-Json -Compress")
     if memory: memory={"total_bytes":int(memory.get("TotalVisibleMemorySize",0))*1024,"available_bytes":int(memory.get("FreePhysicalMemory",0))*1024}
     keys=("ANDROID_HOME","ANDROID_SDK_ROOT","ANDROID_NDK_HOME","JAVA_HOME","CUDA_PATH","VULKAN_SDK")

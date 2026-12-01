@@ -1,0 +1,108 @@
+"""Provider identifiers, alternative command names and workload contracts."""
+
+GROUPS = {
+    "rust": "rustc cargo rustup rustfmt clippy cargo-ndk maturin",
+    "python": "python py pip conda",
+    "cuda": "nvcc nvidia-smi",
+    "android": "adb sdkmanager apksigner zipalign emulator gradle gradlew kotlin",
+    "java": "java javac",
+    "cpp": "cl clang gcc cmake ninja msbuild",
+    "dotnet": "dotnet",
+    "go": "go",
+    "powershell": "pwsh",
+    "node": "node npm pnpm yarn",
+    "flutter": "flutter dart",
+    "postgresql": "psql pg_config postgres",
+    "sqlite": "sqlite3",
+    "sqlserver": "sqlcmd sqllocaldb sqlservr",
+    "mysql": "mysql mysqld",
+    "mariadb": "mariadb mariadbd",
+    "duckdb": "duckdb",
+    "multimedia": "ffmpeg ffprobe",
+    "containers": "docker wsl",
+    "vcs": "git gh",
+    "packaging": "pyinstaller iscc wix",
+    "jvm-build": "mvn",
+    "graphics": "vulkaninfo clinfo",
+}
+CREATIVE = """inkscape gimp krita imagemagick resvg blender freecad librecad fontforge
+scribus libreoffice pandoc typst graphviz drawio mermaid pencil qgis paraview octave veusz
+matplotlib ffmpeg audacity kdenlive obs playwright axe pillow opencv""".split()
+GROUPS["creative"] = " ".join(CREATIVE)
+PACKAGES = {
+    "numpy",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "pillow",
+    "opencv-python",
+    "torch",
+    "onnxruntime",
+    "onnxruntime-gpu",
+    "tensorrt",
+    "transformers",
+    "pip",
+    "playwright",
+    "pyinstaller",
+    "build",
+    "setuptools",
+    "wheel",
+    "psycopg",
+    "duckdb",
+    "sqlalchemy",
+    "nvidia-cudnn-cu12",
+    "opencv-python-headless",
+}
+COMMANDS = {
+    "python": ("python", "python3"),
+    "pip": ("pip", "pip3"),
+    "clang": ("clang", "clang-cl", "clang++"),
+    "gcc": ("gcc", "g++"),
+    "clippy": ("cargo-clippy", "clippy-driver"),
+    "kotlin": ("kotlinc",),
+    "gimp": ("gimp", "gimp-console-3.2"),
+    "imagemagick": ("magick",),
+    "libreoffice": ("soffice",),
+    "graphviz": ("dot",),
+    "qgis": ("qgis-bin",),
+    "drawio": ("draw.io",),
+    "mermaid": ("mmdc",),
+    "obs": ("obs64",),
+    "octave": ("octave-cli", "octave"),
+    "axe": ("axe",),
+    "pencil": ("Pencil",),
+    "pillow": (),
+    "opencv": (),
+    "matplotlib": (),
+    "gradlew": (),
+}
+IDS = sorted(set(" ".join(GROUPS.values()).split()))
+STATES = {
+    "presence": "PRESENT NOT_FOUND_IN_SCOPE UNKNOWN",
+    "resolution": "RESOLVED NOT_ON_PATH ALIAS MULTIPLE_PROVIDERS CONTEXT_REQUIRED UNKNOWN",
+    "execution_health": "HEALTHY PROBE_FAILED ACCESS_DENIED TIMEOUT NOT_TESTED UNKNOWN",
+    "compatibility": "COMPATIBLE PARTIALLY_COMPATIBLE INCOMPATIBLE UNKNOWN NOT_REQUIRED",
+    "verification": "OBSERVED INFERRED HISTORICALLY_VERIFIED FUNCTIONALLY_VERIFIED STALE NOT_TESTED",
+    "project_relevance": "REQUIRED OPTIONAL ALTERNATIVE NOT_REQUIRED UNKNOWN",
+    "resource_feasibility": "FEASIBLE CONSTRAINED INSUFFICIENT UNKNOWN",
+}
+# Each tuple is one requirement with one or more interchangeable implementations.
+TARGETS = {
+    "whl": [("python",)],
+    "exe": [("python",), ("pyinstaller",)],
+    "msi": [("wix",)],
+    "zip": [("python",)],
+    "apk": [("javac",), ("gradlew", "gradle"), ("android-sdk",)],
+    "aab": [("javac",), ("gradlew", "gradle"), ("android-sdk",)],
+    "rust-native": [("rustc",), ("cargo",)],
+    "native-library": [("cl", "clang", "gcc")],
+    "flutter": [("flutter",), ("dart",)],
+    "web": [("node",), ("npm", "pnpm", "yarn")],
+}
+ADVICE = {
+    "rustc": "Compare the caller identity, Rustup home and proxy path with a working shell. Check rustup show in that context.",
+    "cargo": "Compare Cargo and Rustup homes in the same shell as the selected compiler.",
+    "gradle": "Inspect the project wrapper and selected JDK, then verify in the intended build shell.",
+    "cl": "Inspect the detected Visual Studio initializer and verify compilation in an isolated developer shell.",
+    "nvcc": "Check the selected Toolkit and host compiler in the intended build shell.",
+}

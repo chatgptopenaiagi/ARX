@@ -71,6 +71,9 @@ def parser():
     subcommands = root.add_subparsers(dest="command", required=True)
     from arx.ai_compute.__main__ import configure as configure_ai
     configure_ai(subcommands.add_parser("ai-compute", help="discover, verify, benchmark and preserve AI environments"))
+    from arx.engineering.commands import configure
+    configure(subcommands)
+    subcommands.add_parser("verify-legacy-runtimes",help="explicitly execute the original tool and framework runtime probes")
     for name in ("quick", "deep"):
         subcommands.add_parser(name)
     codex = subcommands.add_parser("codex")
@@ -78,9 +81,16 @@ def parser():
     for name in ("inspect", "compare"):
         command = subcommands.add_parser(name)
         command.add_argument("target")
+        if name=="compare":command.add_argument("new_report",nargs="?",help="Compare two reports offline")
     for name in ("project", "resolve", "preflight"):
         command = subcommands.add_parser(name)
-        command.add_argument("path")
+        command.add_argument("path",nargs=None if name=="resolve" else "?")
+        if name!="resolve":command.add_argument("--path",dest="project_dir",type=Path)
+        if name=="preflight":
+            from arx.engineering.catalog import TARGETS
+            command.add_argument("--target",choices=sorted(TARGETS))
+            command.add_argument("--workspace-bytes",type=int)
+        if name!="resolve":command.add_argument("-o","--output",type=Path,default=argparse.SUPPRESS)
     agent = subcommands.add_parser("agent", help="validate and normalize Agent DNA evidence")
     agent_commands = agent.add_subparsers(dest="agent_command", required=True)
     for name in ("validate", "import", "summary"):
@@ -214,6 +224,10 @@ def main(argv=None):
         from arx.ai_compute.__main__ import run_cli
         return run_cli(args)
     try:
+        from arx.engineering.commands import NAMES, run
+        if args.command in NAMES or getattr(args,"new_report",None) or getattr(args,"project_dir",None) or getattr(args,"target",None) and args.command=="preflight":
+            return run(args)
+        if args.command in ("project","preflight") and args.path is None: raise ValueError("Select a project directory")
         if args.command == "agent":
             baseline = load_experimental_baseline(args.baseline)
             snapshot = import_experimental_baseline(baseline)
@@ -236,6 +250,8 @@ def main(argv=None):
             caps = capabilities(machine)
             data = envelope(machine=machine)
             text = quick(caps)
+        elif args.command=="verify-legacy-runtimes":
+            data=envelope(machine=scan_machine(True,verify_runtimes=True));text=json.dumps(data,indent=2)
         elif args.command == "deep":
             data = envelope(machine=scan_machine(True))
             text = json.dumps(data, indent=2)
@@ -267,11 +283,12 @@ def main(argv=None):
             data = preflight_envelope(report)
             text = preflight_text(report, resolution_only=args.command == "resolve")
         if args.output:
-            args.output.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+            from arx.engineering.reports import write_new
+            write_new(args.output,json.dumps(data, indent=2) + "\n")
             print(f"Report written to {args.output}", file=sys.stderr)
         print(text)
         return 0
-    except (FileNotFoundError, NotADirectoryError, PermissionError, AgentDNAImportError) as exc:
+    except (OSError, ValueError, AgentDNAImportError) as exc:
         print(f"arx: {exc}", file=sys.stderr)
         return 2
     except KeyboardInterrupt:

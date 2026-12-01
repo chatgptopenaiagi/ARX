@@ -1,4 +1,14 @@
-# ARX 4.0.1 Beta 1 | AI Compute Edition
+# ARX 5.0.0 Beta 1
+
+**Universal Engineering Intelligence for Windows x64** · Python package `5.0.0b1` · Local release candidate `5.0.0-beta.1`
+
+ARX resolves local engineering providers, explains project-specific prerequisites and keeps runtime verification separate from file discovery. Open the **Engineering** desktop tab or run `arx scan`. Compare saved reports offline and share selected evidence through a public-safe export.
+
+[Installation, CLI and schema guide](docs/arx5-engineering.md) · [Beta 1 release notes](docs/release-notes-5.0.0-beta.1.md) · [Verification](reports/ARX-005-FINAL.md)
+
+## Published historical baseline
+
+### ARX 4.0.1 Beta 1 | AI Compute Edition
 
 > **Current Featured ARX Release Candidate - Beta / GitHub prerelease**
 

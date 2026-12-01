@@ -108,7 +108,7 @@ def bounded_walk(roots, *, depth=5, max_entries=12000, seconds=12):
     """BFS with one shared entry/time budget; never follow directory links/junctions."""
     pending = deque((Path(root), 0) for root in roots)
     seen = set(); count = 0; deadline = time.monotonic()+seconds
-    skip = {".git", "node_modules", "site-packages", "__pycache__", "private-cold-backup", "private-ssms-settings", "preserved-files", "windows", "$recycle.bin", "pkgs", "conda-meta", "lib", "libs", "dlls", "include", "doc", "docs", "tcl"}
+    skip = {"trading",".ssh",".aws",".gnupg",".git", "node_modules", "site-packages", "__pycache__", "private-cold-backup", "private-ssms-settings", "preserved-files", "windows", "$recycle.bin", "pkgs", "conda-meta", "lib", "libs", "dlls", "include", "doc", "docs", "tcl"}
     while pending and count < max_entries and time.monotonic() < deadline:
         folder, level = pending.popleft()
         key = str(folder).casefold()
@@ -206,7 +206,22 @@ def hardware():
     return result
 
 
-def discover(extra_roots=(), *, interpreters=None):
+def discover(extra_roots=(), *, interpreters=None, verify_runtimes=False):
+    if not verify_runtimes:
+        from arx.engineering.engine import observe
+        from arx.engineering.providers import python_metadata
+        report=observe("deep" if extra_roots else "standard",roots=tuple(extra_roots))
+        runtimes=report["python_environments"] if interpreters is None else [python_metadata(Path(p).absolute()) for p in interpreters if Path(p).is_file()]
+        environments=[]
+        for r in runtimes:
+            if r["kind"]=="ALIAS":continue
+            environments.append({"id":hashlib.sha256(r["path"].casefold().encode()).hexdigest()[:16],
+                    "executable":r["path"],"scope":r["kind"],"user_site":False,"status":"DETECTED",
+                    "sources":["bounded prefix metadata"],"packages":r["packages"],"generated_at":report["generated_at"],
+                    "python":{"version":r["version"] or "Unknown","prefix":str(Path(r["metadata_scope"]).parent.parent)}})
+        return {"schema_version":"1.0","generated_at":report["generated_at"],"environments":environments,
+                "hardware":report["gpu_compute"],"search_notes":report["limitations"],"verification":[],"preservation":[]}
+
     discovered, notes = candidates(extra_roots) if interpreters is None else ([{"executable": str(p), "sources": ["Explicit selection"]} for p in interpreters], [])
     environments = []
     for candidate in discovered:
