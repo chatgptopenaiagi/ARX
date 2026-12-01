@@ -1,24 +1,24 @@
-# ARX 4.0.0 Beta 6
+# ARX 5.0.0 Beta 1
 
-> **Current Featured ARX Release - Beta / GitHub Latest**
+**[Download the Windows x64 installer](https://github.com/chatgptopenaiagi/ARX/releases/download/v5.0.0-beta.1/ARX-5.0.0-beta.1-Setup-Windows-x64.exe)**
 
-**[Download ARX 4.0.0 Beta 6 for Windows x64](https://github.com/chatgptopenaiagi/ARX/releases/download/v4.0.0-b6/ARX-Desktop-Setup-win-x64-v4.0.0-b6.exe)**
+ARX observes local engineering tools and checks the prerequisites for a selected project. This unsigned testing prerelease adds context-aware provider discovery, project preflight and optional ISF exchange.
 
-Primary download: `ARX-Desktop-Setup-win-x64-v4.0.0-b6.exe` (Windows 10/11 x64).
+| Download | Use |
+|---|---|
+| [Portable Windows desktop](https://github.com/chatgptopenaiagi/ARX/releases/download/v5.0.0-beta.1/ARX-5.0.0-beta.1-Windows-x64.zip) | Extract the complete ZIP and open ARX.exe. |
+| [Standalone Windows CLI](https://github.com/chatgptopenaiagi/ARX/releases/download/v5.0.0-beta.1/ARX-5.0.0-beta.1-CLI-Windows-x64.exe) | Run from PowerShell without installing Python. |
+| [Python wheel](https://github.com/chatgptopenaiagi/ARX/releases/download/v5.0.0-beta.1/arx_prescanner-5.0.0b1-py3-none-any.whl) | Install ARX 5.0.0b1 in a Python environment. |
+| [Offline Python package](https://github.com/chatgptopenaiagi/ARX/releases/download/v5.0.0-beta.1/ARX-5.0.0-beta.1-offline-wheels.zip) | Install using the included dependency wheels. |
+| [ISF integration package](https://github.com/chatgptopenaiagi/ARX/releases/download/v5.0.0-beta.1/ARX-5.0.0-beta.1-ISF-integration.zip) | Inspect the exchange schema, reader contracts and verification evidence. |
 
-- [Portable Windows ZIP](https://github.com/chatgptopenaiagi/ARX/releases/download/v4.0.0-b6/ARX-Desktop-win-x64-v4.0.0-b6.zip) — secondary option; extract the complete folder.
-- [Complete GitHub release](https://github.com/chatgptopenaiagi/ARX/releases/tag/v4.0.0-b6)
-- [Release notes and limitations](docs/release-notes-4.0.0-b6.md) · [SHA-256 manifest](https://github.com/chatgptopenaiagi/ARX/releases/download/v4.0.0-b6/SHA256SUMS.txt) · [Installer information](packaging/INSTALLER.md)
+[Release notes and all files](https://github.com/chatgptopenaiagi/ARX/releases/tag/v5.0.0-beta.1) · [Install guide](https://github.com/chatgptopenaiagi/ARX/releases/download/v5.0.0-beta.1/ARX-5-INSTALL.md) · [SHA-256 checksums](https://github.com/chatgptopenaiagi/ARX/releases/download/v5.0.0-beta.1/SHA256SUMS.txt) · [Engineering verification](https://github.com/chatgptopenaiagi/ARX/blob/v5.0.0-beta.1/reports/ARX-005-FINAL.md) · [Desktop screenshot](https://github.com/chatgptopenaiagi/ARX/releases/download/v5.0.0-beta.1/ARX-5-Engineering.png)
 
-**Beta release — not ARX 4 stable.** ARX 4.0.0 Beta 6 is publicly available for evaluation and development feedback. GitHub Latest identifies the featured download, not stable-release readiness. The Windows binaries remain unsigned; integrity hashes do not constitute code signing.
+The engineering acceptance run passed all 315 automated tests. The published Windows builds are unsigned. The tagged source and documentation for this prerelease are available [under v5.0.0-beta.1](https://github.com/chatgptopenaiagi/ARX/tree/v5.0.0-beta.1).
 
-Installer SHA-256:
+## Previous ARX 4 releases
 
-```text
-20d4808cf3096135718d6f9d16f5bd32e156aeb9e0936db89a2f2be8b86240e1
-```
-
-Package version: `4.0.0b6` · Artifact version: `4.0.0-b6` · Windows version: `4.0.0.6` · Git tag: `v4.0.0-b6`
+[ARX 4.0.1 Beta 1](https://github.com/chatgptopenaiagi/ARX/releases/tag/v4.0.1-beta.1) · [ARX 4.0.0 Beta 6](https://github.com/chatgptopenaiagi/ARX/releases/tag/v4.0.0-b6) · [All releases](https://github.com/chatgptopenaiagi/ARX/releases)
 
 [![ARX CI](https://github.com/chatgptopenaiagi/ARX/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/chatgptopenaiagi/ARX/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/chatgptopenaiagi/ARX/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/chatgptopenaiagi/ARX/actions/workflows/codeql.yml)
@@ -30,7 +30,7 @@ Package version: `4.0.0b6` · Artifact version: `4.0.0-b6` · Windows version: `
 
 ARX correlates what a machine provides with what a selected software target or project requires. It resolves the active execution context, preserves the evidence behind every decision, reports readiness as GREEN, YELLOW, or RED, and proposes the shortest trusted path to GREEN without changing the workstation.
 
-The current featured release is **ARX 4.0.0 Beta 6**, published under tag `v4.0.0-b6`. The deterministic engine and local inspection workflows remain fully usable without an AI provider or network connection.
+This section describes the ARX 4 architecture on the default branch. The deterministic engine and local inspection workflows remain fully usable without an AI provider or network connection.
 
 > ARX is a read-only compatibility intelligence tool. It is not a malware scanner, does not guarantee that arbitrary software will run, and is not an autonomous repair bot.
 
@@ -110,7 +110,7 @@ GREEN is deliberately scoped. The current Python readiness vertical verifies int
 
 ## Historical ARX 3 RC installation reference
 
-The instructions in this section are retained for historical ARX 3 RC users. They do not describe the current release; use the [published ARX 4.0.0 Beta 6 release page](https://github.com/chatgptopenaiagi/ARX/releases/tag/v4.0.0-b6) for its artifacts.
+The instructions in this section are retained for historical ARX 3 RC users. For ARX 5, use the [current prerelease](https://github.com/chatgptopenaiagi/ARX/releases/tag/v5.0.0-beta.1).
 
 ARX `3.0.0rc1` was a pre-release. The Python package and the Windows installer contain the same ARX engine but serve different installation workflows.
 
